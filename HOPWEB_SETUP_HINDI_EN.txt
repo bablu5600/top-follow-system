@@ -1,0 +1,42 @@
+TOP FOLLOW — HOPWEB / ANDROID CONNECTION FIX SOURCE
+
+WHAT WAS FIXED
+- Front-end no longer assumes the API is hosted on the same origin as the APK.
+- Added a Server connection panel where you can save the deployed backend HTTPS URL.
+- Added a Test Connection button using /api/health.
+- Added clear errors when backend URL is missing or unreachable.
+- Existing TOP FOLLOW design and backend APIs retained.
+
+IMPORTANT: THIS ZIP IS SOURCE CODE, NOT A READY APK OR A LIVE HOSTED BACKEND.
+The old APK cannot connect to a backend that is not deployed. Login, registration, wallet,
+admin and database require a running HTTPS backend. Real OTP requires Twilio Verify
+credentials and an active SMS provider configuration.
+
+HOPWEB STEPS
+1. Extract this ZIP.
+2. In HopWeb, open/import TOP_FOLLOW_HOPWEB_FIXED/public/index.html as the app front end.
+3. Deploy the TOP_FOLLOW_HOPWEB_FIXED/server folder and package.json to a Node.js host
+   that supports Node 20+ and persistent disk storage for SQLite.
+4. Set environment variables on the host:
+   JWT_SECRET = a random secret of at least 32 characters
+   APP_ORIGIN = your hosted front-end origin (or configure CORS narrowly)
+   TWILIO_ACCOUNT_SID = from your Twilio account
+   TWILIO_AUTH_TOKEN = from your Twilio account
+   TWILIO_VERIFY_SERVICE_SID = your Twilio Verify service
+   ADMIN_USERNAME and ADMIN_PASSWORD = strong admin credentials
+5. Run npm install, npm run create-admin, then npm start on the backend host.
+6. Open the APK/app, scroll to Server connection, enter the backend HTTPS URL, Save,
+   then Test Connection.
+7. Only after the connection test succeeds, test registration/login/wallet/admin.
+8. Build a NEW APK from the updated HopWeb project.
+
+SECURITY / PRIVACY
+- Never put Twilio Auth Token or JWT_SECRET inside index.html or APK.
+- Do not send passwords or OTP codes to anyone.
+- Do not use real money or promise redeemable rewards until legal, security and payment
+  requirements have been reviewed.
+- Admin bootstrap phone and password must be set securely before production.
+- Configure privacy policy, account deletion, backups, rate limits and HTTPS before launch.
+
+PACKAGE NAME
+com.group5600.topfollow

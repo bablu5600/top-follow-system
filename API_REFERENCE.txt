@@ -1,0 +1,21 @@
+AUTH
+POST /api/auth/register/send-otp {phone}
+POST /api/auth/register/verify-otp {phone,username,password,code,referralCode?}
+POST /api/auth/login {username,password}
+POST /api/auth/forgot/send-otp {phone}
+POST /api/auth/forgot/verify-otp {phone,code} -> resetTicket
+POST /api/auth/forgot/reset {phone,resetTicket,newPassword}
+GET /api/me (Bearer token)
+
+USER
+GET /api/transactions
+GET /api/notifications
+POST /api/notifications/:id/read
+POST /api/rewards/daily
+POST /api/tasks/claim {amount:10|15|20}
+
+ADMIN (Bearer token with admin role)
+GET /api/admin/stats
+GET /api/admin/users?q=
+POST /api/admin/users/:id/coins {amount}
+POST /api/admin/notifications {title,body,userId?}
